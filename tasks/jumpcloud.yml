@@ -43,3 +43,5 @@
     name: jcagent
     enabled: true
     state: started
+  # In check mode the install above is only simulated, so jcagent doesn't exist yet.
+  when: not ansible_check_mode
