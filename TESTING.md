@@ -1,53 +1,40 @@
-Ansible Role - JumoCloud: Testing
+Ansible Role - JumpCloud: Testing
 ===================================
-All Route 1337 LLC Ansible roles are tested via Test Kitchen.
+The role is tested in podman containers with systemd: Rocky Linux 9, Rocky Linux 8 and Ubuntu 22.04. CI runs the
+same tests on every push and pull request.
 
-Testing with Test Kitchen?
---------------------------
-Yes. Normally Test Kitchen is a Chef thing, but we found it to be very useful for testing Ansible roles as well.  
-We're using Inspec with Test Kitchen to achieve a test environment that we can use not only during role development, but also
-during CI/CD pipelines involving Ansible, and directly against live servers if needed.  
+What is tested
+--------------
+**Agent already installed** (default, no JumpCloud account needed): this is what every run after the first sees.
+The test creates `/opt/jc` and a stand-in `jcagent` service, applies the role, and checks that
 
-Production secrets required!
-----------------------------
-Due to the way JumpCloud authenticates agent downloads the `jumpcloud.connect_key` variable has to be a functional one.
-You can edit this in the [host_vars file](tests/host_vars/live/localhost.yml) for Kitchen.  
-It's also recommended you run `kitchen test --destroy=never` to verify things work on the JumpCloud end.  
-**DO NOT LET YOUR CONNECT_KEY GET COMMITTED!!**
+- the Kickstart download and the install are skipped,
+- the `curl` command is available (installed only if missing; EL 9 provides it through `curl-minimal`),
+- `jcagent` is enabled and running and no install script is left in `/tmp`,
+- a second run changes nothing (apart from Ubuntu's apt cache refresh, which always reports a change).
 
-Setting up the test environment
--------------------------------
-In order to configure the test environment you will need a few prerequisites. We are assuming you are on a Mac but these instructions
-are largely the same for Linux.
+**Live fresh install** (opt-in): a real install with your connect key. JumpCloud's Kickstart download needs a valid
+key (it answers 401 otherwise, even in check mode), so a fresh install can't be tested without one. **It registers
+each test container as a system in your JumpCloud organisation**; delete them there afterwards.
 
-1. Install the Ruby virtual environment tools via `brew install rbenv ruby-build`
-2. Install the Ansible linting tool via `brew install ansible-lint`
-3. Configure a Ruby 3.1.2 virtual environment via `rbenv install 3.1.2`
-4. Set it to be the default via `rbenv global 3.1.2`
-5. Add the following to your `~/.profile`
-    ```
-    rubydev()
-    {
-    if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
-    }
-    ```
-6. Enter the Ruby virtual environment via `rubyenv` (Re-source your .profile first)
-7. Then just `gem install bundler && bundle install` while in the repo root.
-8. Make sure you have AWS credentials for the default profile with active API access
-9. For Ubuntu 22.04+ you will need a custom AMI that has RSA enabled for sshd until Vagrant is updated
-10. Now try `kitchen list` to see the roles available for testing.
+Requirements
+------------
+- podman
+- `pip install -r tests/requirements.txt` (ansible-core)
+- `ansible-galaxy collection install -r tests/requirements.yml` (containers.podman)
 
-Testing against production
---------------------------
-You can test against any server (production or not) that you can SSH to using the `inspec` command directly via `inspec exec test/smoke/<ROLE>/default --sudo -t ssh://<YOUR USERNAME>@172.16.2.143`
+Rocky Linux 8's platform Python is 3.6, which current ansible-core can't use on targets; the test installs
+`python3.11` there, as a real EL 8 host managed with current Ansible needs too.
 
-Testing Requirements
---------------------
-All roles tested this way must follow these testing rules:
+Running the tests
+-----------------
+```sh
+tests/run.sh                          # all platforms
+tests/run.sh rockylinux9 ubuntu2204   # only these
+KEEP=1 tests/run.sh rockylinux9       # leave the container running to inspect it
 
-1. All roles must have accompanying Inspec tests that fully test their actions.
-2. Sample data should be used to verify that templates fill properly.
-3. All supported operating systems should be tested against.
-4. Code should pass `ansible-lint /path/to/role`
+# Live install (registers the container in JumpCloud!). Never commit the key.
+LIVE=1 JUMPCLOUD_CONNECT_KEY="$(cat /path/to/connect-key)" tests/run.sh rockylinux9
+```
 
-Return to [README](README.md)
+The containers are named `jc-test-<platform>` and are removed when the run ends (unless `KEEP=1`).

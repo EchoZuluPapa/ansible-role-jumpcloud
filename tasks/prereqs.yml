@@ -17,10 +17,19 @@
     update_cache: true
   when: ansible_distribution == 'Ubuntu'
 
-- name: Verify curl is installed
+# The JumpCloud install script needs the curl command. EL 9 minimal systems
+# provide it through curl-minimal, which conflicts with the full curl package,
+# so only install curl when the command is missing.
+- name: Check for the curl command
+  ansible.builtin.stat:
+    path: /usr/bin/curl
+  register: jc_curl
+
+- name: Install curl
   ansible.builtin.package:
     name: curl
     state: present
+  when: not jc_curl.stat.exists
 
 - name: Check if JumpCloud is already installed
   ansible.builtin.stat:
