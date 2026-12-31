@@ -2,6 +2,15 @@ Ansible Role - JumpCloud: Changelog
 =====================================
 A list of all the changes made to this repo and the role it contains
 
+Version 1.3.0
+-------------
+
+1. Moved to EchoZuluPapa/ansible-role-jumpcloud (the original repo is archived); history kept
+2. Added Rocky Linux (EL 9) support
+3. Skip the jcagent service check in check mode
+4. ansible-lint (production profile) clean; CI runs it on every push and pull request
+5. Releases are tagged `vX.Y.Z` automatically from pull request labels
+
 Version 1.2.0
 -------------
 

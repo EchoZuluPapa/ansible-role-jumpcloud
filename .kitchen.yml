@@ -50,4 +50,4 @@ suites:
       host_vars_path: tests/host_vars/live
     verifier:
       inspec_tests:
-      - tests/smoke/repo-role/live
+        - tests/smoke/repo-role/live
