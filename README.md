@@ -1,19 +1,18 @@
 Ansible Role - JumpCloud
 ==========================
-This repo contains the JumpCloud (jumpcloud) Ansible role.
+Installs and connects the JumpCloud Agent on Ubuntu and EL (CentOS, Rocky Linux) systems.
 
-DEPRECATION NOTICE
-------------------
-Route 1337 LLC has ceased use of JumpCloud a long time ago and will now stop maintaining this repo.  
-We welcome anyone that wishes to take it on and we can unarchive the repo if you reach out to us.
+Maintained by [EchoZuluPapa](https://github.com/EchoZuluPapa). Originally created by Route 1337 LLC
+([route1337/ansible-role-jumpcloud](https://github.com/route1337/ansible-role-jumpcloud), now archived); the full
+history is kept here.
 
 What this role does
 -------------------
-This role installs and connects the JumpCloud Agent on Ubuntu and CentOS systems.
-
-1. Download and install JumpCloud Agent
+1. Download and install the JumpCloud Agent
 2. Configure the agent with your JumpCloud organization's "Connect Key"
-3. Make sure the JumpCloud Agent is enabled and started.
+3. Make sure the JumpCloud Agent is enabled and started
+
+Supported: Ubuntu 18.04/20.04/22.04, EL 7/8/9 (CentOS, Rocky Linux).
 
 Variables
 ---------
@@ -23,16 +22,37 @@ The following variables are required:
 
 Credentials Note
 ----------------
-The JumpCloud Connect Key cannot be changed so protect it very carefully when including it in test data or inventories.
+The JumpCloud Connect Key cannot be changed so protect it very carefully when including it in test data or
+inventories.
+
+Installation
+------------
+```yaml
+# roles/requirements.yml
+roles:
+  - name: jumpcloud
+    src: https://github.com/EchoZuluPapa/ansible-role-jumpcloud.git
+    scm: git
+    version: v1.3.0
+```
+
+```sh
+ansible-galaxy role install -r roles/requirements.yml
+```
+
+Releases
+--------
+Releases are tagged `vX.Y.Z` and published under [Releases](../../releases). A pull request that changes the role
+(`defaults/`, `files/`, `handlers/`, `meta/`, `tasks/`, `templates/`, `vars/`) needs exactly one of the labels `major`,
+`minor` or `patch` and a description; when it merges, the version is bumped accordingly, the merge commit is tagged
+and a GitHub Release is published with the description as notes. Pull requests that only touch docs, tests or CI need
+no label.
 
 Testing
 -------
-This role is fully tested via Test Kitchen using **live** inventory data contained in this repo.  
-[TESTING.md](TESTING.md) contains details and instructions for testing. 
+CI runs `ansible-lint` (production profile) on every push and pull request. The Test Kitchen setup described in
+[TESTING.md](TESTING.md) (live inventory, AWS) is legacy and will be replaced by a podman-based test.
 
-Donate To Support This Ansible Role
------------------------------------
-Route 1337 LLC's open source code heavily relies on donations. If you find this Ansible role useful, please consider using the GitHub Sponsors button to show your continued support.
-
-Thank you for your support!
-
+License
+-------
+MIT, see [LICENSE](LICENSE). Copyright 2020 Route 1337 LLC.
