@@ -51,3 +51,4 @@ All roles tested this way must follow these testing rules:
 4. Code should pass `ansible-lint /path/to/role`
 
 Return to [README](README.md)
+
