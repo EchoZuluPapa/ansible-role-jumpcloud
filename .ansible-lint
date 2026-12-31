@@ -3,7 +3,3 @@ profile: production
 exclude_paths:
   - .ansible/
   - .github/
-  # Test Kitchen playbook: references the role as /tmp/kitchen/roles, which
-  # only exists inside the Kitchen VM, so it can't pass a syntax check here.
-  # Goes away when Kitchen is replaced by a podman-based test.
-  - tests/playbooks/repo-role.yml

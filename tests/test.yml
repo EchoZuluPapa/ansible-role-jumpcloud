@@ -1,0 +1,86 @@
+---
+# Exercises the role in podman containers; run through tests/run.sh.
+#
+# scenario=installed (default): the agent is already installed, which is what
+#   every run after the first sees. /opt/jc and a stand-in jcagent service are
+#   created first; the role must skip the download/install, install curl and
+#   leave jcagent enabled and running.
+# scenario=live: real fresh install with JUMPCLOUD_CONNECT_KEY. Registers the
+#   container as a system in your JumpCloud organisation. (A fresh install can't
+#   be tested without a real key: the Kickstart download is made even in check
+#   mode and JumpCloud answers 401.)
+- name: Test the jumpcloud role
+  hosts: all
+  gather_facts: true
+  vars:
+    scenario: installed
+    jumpcloud:
+      connect_key: "{{ lookup('ansible.builtin.env', 'JUMPCLOUD_CONNECT_KEY') if scenario == 'live' else 'test-not-a-real-key' }}"
+  pre_tasks:
+    - name: Require a connect key for the live scenario
+      ansible.builtin.assert:
+        that: jumpcloud.connect_key | length > 0
+        fail_msg: Set JUMPCLOUD_CONNECT_KEY for scenario=live.
+      when: scenario == 'live'
+
+    - name: Simulate an installed agent
+      when: scenario == 'installed'
+      block:
+        - name: Create the agent directory
+          ansible.builtin.file:
+            path: /opt/jc
+            state: directory
+            mode: "0755"
+
+        - name: Create the agent config
+          ansible.builtin.copy:
+            dest: /opt/jc/jcagent.conf
+            content: "# stand-in for the real agent config (tests/test.yml)\n"
+            mode: "0600"
+
+        - name: Create a stand-in jcagent service
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/jcagent.service
+            mode: "0644"
+            content: |
+              [Unit]
+              Description=Stand-in for the JumpCloud agent (tests/test.yml)
+              [Service]
+              ExecStart=/bin/sleep infinity
+              [Install]
+              WantedBy=multi-user.target
+
+        - name: Load the stand-in service
+          ansible.builtin.systemd_service:
+            daemon_reload: true
+
+  roles:
+    - role: "{{ playbook_dir }}/.." # noqa: role-name[path]
+
+  post_tasks:
+    - name: Verify the result
+      when:
+        - not ansible_check_mode
+        - scenario in ['installed', 'live']
+      block:
+        - name: Read service and package state
+          ansible.builtin.service_facts:
+
+        - name: Look for the curl command
+          ansible.builtin.stat:
+            path: /usr/bin/curl
+          register: test_curl
+
+        - name: Look for the downloaded install script
+          ansible.builtin.stat:
+            path: /tmp/jcinstall.sh
+          register: test_install_script
+
+        - name: Check jcagent is running and enabled, curl available, no install script left
+          ansible.builtin.assert:
+            that:
+              - ansible_facts.services['jcagent.service'].state == 'running'
+              - ansible_facts.services['jcagent.service'].status == 'enabled'
+              - test_curl.stat.exists
+              - not test_install_script.stat.exists
+            quiet: true

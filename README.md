@@ -50,8 +50,9 @@ no label.
 
 Testing
 -------
-CI runs `ansible-lint` (production profile) on every push and pull request. The Test Kitchen setup described in
-[TESTING.md](TESTING.md) (live inventory, AWS) is legacy and will be replaced by a podman-based test.
+CI runs `ansible-lint` (production profile) and the podman tests (Rocky Linux 9 and 8, Ubuntu 22.04) on every push and
+pull request. See [TESTING.md](TESTING.md) to run them locally, including an optional live install with a real connect
+key.
 
 License
 -------
