@@ -76,9 +76,11 @@
             path: /tmp/jcinstall.sh
           register: test_install_script
 
-        - name: Check jcagent is running and enabled, curl available, no install script left
+        - name: Check the role ran, jcagent is running and enabled, curl available, no install script left
           ansible.builtin.assert:
             that:
+              # the role ran here (it skips unsupported distributions silently)
+              - jc_directory.stat is defined
               - ansible_facts.services['jcagent.service'].state == 'running'
               - ansible_facts.services['jcagent.service'].status == 'enabled'
               - test_curl.stat.exists

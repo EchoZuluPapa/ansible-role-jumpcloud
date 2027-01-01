@@ -17,21 +17,34 @@ galaxy_info:
   role_name: "jumpcloud"
   namespace: "echozulupapa"
   author: "Matthew Ahrenstein"
-  description: "A very simple Ansible role to install the JumpCloud Agent on Ubuntu and EL (CentOS, Rocky Linux) systems"
+  description: "A very simple Ansible role to install the JumpCloud Agent on the Linux distributions JumpCloud supports"
   company: "Route 1337 LLC"
   license: "license (MIT)"
   min_ansible_version: "2.8"
   platforms:
+    - name: Amazon Linux
+      versions:
+        - "2023"
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+        - "10"
+    - name: Fedora
+      versions:
+        - "43"
+        - "44"
     - name: Ubuntu
       versions:
         - bionic
         - focal
         - jammy
-    - name: EL
-      versions:
-        - "7"
-        - "8"
-        - "9"
+        - noble
+        - resolute
   galaxy_tags:
     - system
     - jumpcloud

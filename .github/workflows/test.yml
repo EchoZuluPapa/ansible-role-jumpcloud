@@ -11,12 +11,27 @@ permissions:
 
 jobs:
   podman:
-    # Agent-already-installed scenario per platform (tests/run.sh). The live
-    # install needs a real JumpCloud connect key and is not run in CI.
+    # Agent-already-installed scenario per platform (tests/run.sh): every
+    # distribution/version on JumpCloud's supported Linux list that has a
+    # container image. The live install needs a real JumpCloud connect key and
+    # is not run in CI.
     strategy:
       fail-fast: false
       matrix:
-        platform: [rockylinux9, rockylinux8, ubuntu2204]
+        platform:
+          - amazonlinux2023
+          - debian12
+          - debian13
+          - fedora43
+          - fedora44
+          - oraclelinux9
+          - rhel9
+          - rhel10
+          - rockylinux8
+          - rockylinux9
+          - ubuntu2204
+          - ubuntu2404
+          - ubuntu2604
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

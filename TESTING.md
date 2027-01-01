@@ -1,13 +1,17 @@
 Ansible Role - JumpCloud: Testing
 ===================================
-The role is tested in podman containers with systemd: Rocky Linux 9, Rocky Linux 8 and Ubuntu 22.04. CI runs the
-same tests on every push and pull request.
+The role is tested in podman containers with systemd, on every distribution and version on JumpCloud's supported Linux
+list that has a container image: Amazon Linux 2023, Debian 12 and 13, Fedora 43 and 44, Oracle Linux 9, RHEL 9 and 10
+(UBI), Rocky Linux 8 and 9, Ubuntu 22.04, 24.04 and 26.04. Linux Mint and Pop!_OS have no images, and Ubuntu 18.04 and
+20.04 have a Python too old for current ansible-core; they are untested. CI runs the same tests on every push and pull
+request.
 
 What is tested
 --------------
 **Agent already installed** (default, no JumpCloud account needed): this is what every run after the first sees.
 The test creates `/opt/jc` and a stand-in `jcagent` service, applies the role, and checks that
 
+- the role ran (it skips unsupported distributions silently),
 - the Kickstart download and the install are skipped,
 - the `curl` command is available (installed only if missing; EL 9 provides it through `curl-minimal`),
 - `jcagent` is enabled and running and no install script is left in `/tmp`,

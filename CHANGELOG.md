@@ -2,6 +2,18 @@ Ansible Role - JumpCloud: Changelog
 =====================================
 A list of all the changes made to this repo and the role it contains
 
+Version 1.4.0
+-------------
+
+1. Install on all distributions on JumpCloud's supported Linux list: added Amazon Linux, Debian, Fedora, Linux Mint,
+   Oracle Linux, Pop!_OS and RHEL (previously only Ubuntu, CentOS and Rocky Linux; others were skipped silently).
+   **If you apply the role to hosts running these distributions, it now installs the agent there.**
+2. Refresh the apt cache on every apt-based distribution (was Ubuntu only)
+3. Tests: every supported distribution and version with a container image (Amazon Linux 2023, Debian 12/13,
+   Fedora 43/44, Oracle Linux 9, RHEL 9/10, Rocky Linux 8/9, Ubuntu 22.04/24.04/26.04); the test now fails if the
+   role skipped the host. Ubuntu 18.04/20.04 are untested (Python too old for current ansible-core)
+4. Metadata: updated platforms; removed EL 7 (no longer supported by JumpCloud)
+
 Version 1.3.1
 -------------
 

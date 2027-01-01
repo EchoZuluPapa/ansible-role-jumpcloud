@@ -14,7 +14,7 @@
 
 - name: Install prereqs
   ansible.builtin.import_tasks: prereqs.yml
-  when: ansible_distribution in ['Ubuntu', 'CentOS', 'Rocky']
+  when: ansible_distribution in jumpcloud_supported_distributions
 - name: Install JumpCloud Agent
   ansible.builtin.import_tasks: jumpcloud.yml
-  when: ansible_distribution in ['Ubuntu', 'CentOS', 'Rocky']
+  when: ansible_distribution in jumpcloud_supported_distributions

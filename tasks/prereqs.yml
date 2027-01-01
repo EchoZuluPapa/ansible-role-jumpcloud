@@ -12,10 +12,10 @@
 
 # Manage prerequisites for this role
 
-- name: (Ubuntu) Update apt-cache
+- name: (apt) Update apt-cache
   ansible.builtin.apt:
     update_cache: true
-  when: ansible_distribution == 'Ubuntu'
+  when: ansible_pkg_mgr == 'apt'
 
 # The JumpCloud install script needs the curl command. EL 9 minimal systems
 # provide it through curl-minimal, which conflicts with the full curl package,
