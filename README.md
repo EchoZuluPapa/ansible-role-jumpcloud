@@ -26,13 +26,13 @@ in CI:
 | Oracle Linux | 9 |
 | Red Hat Enterprise Linux | 9, 10 |
 | Rocky Linux | 8, 9 |
-| Ubuntu | 18.04, 20.04, 22.04, 24.04, 26.04 |
+| Ubuntu | 22.04, 24.04, 26.04 |
 
-Linux Mint 21/22 and Pop!_OS 22.04 are supported too but untested (no container images). CentOS still runs the role
+Ubuntu 18.04 and 20.04 are supported too but untested: their Python (3.6, 3.8) is too old for current ansible-core,
+so they need ansible-core 2.16 or older (18.04) or 2.18 or older (20.04). Linux Mint 21/22 and Pop!_OS 22.04 are
+supported but untested as well (no container images). CentOS still runs the role
 for existing users, although JumpCloud no longer supports it. On any other distribution the role does nothing.
-
-Ubuntu 18.04 and 20.04 need an older ansible-core: 2.16 or older for 18.04 (Python 3.6), 2.18 or older for 20.04
-(Python 3.8). EL 8 needs a newer Python for current ansible-core, e.g. `python3.11`.
+EL 8 needs a newer Python for current ansible-core, e.g. `python3.11`.
 
 Variables
 ---------

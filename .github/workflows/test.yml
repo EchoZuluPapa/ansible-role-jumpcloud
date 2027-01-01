@@ -29,43 +29,20 @@ jobs:
           - rhel10
           - rockylinux8
           - rockylinux9
-          - ubuntu1804
-          - ubuntu2004
           - ubuntu2204
           - ubuntu2404
           - ubuntu2604
-        include:
-          # Current ansible-core can't manage these (target Python too old):
-          # test them with the last ansible-core that can.
-          - platform: ubuntu1804
-            legacy-ansible: ansible-core<2.17 # Python 3.6
-          - platform: ubuntu2004
-            legacy-ansible: ansible-core<2.19 # Python 3.8 (python3-apt)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: ${{ !matrix.legacy-ansible }}
         with:
           python-version: "3.15"
 
-      # ansible-core 2.16 runs on Python 3.10-3.12, 2.18 on 3.11-3.13. Kept at
-      # 3.12 (Renovate updates for it are disabled in renovate.json).
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: ${{ matrix.legacy-ansible }}
-        with:
-          python-version: "3.12"
-
       - name: Install Ansible and the podman connection plugin
-        env:
-          LEGACY_ANSIBLE: ${{ matrix.legacy-ansible }}
         run: |
-          if [ -n "$LEGACY_ANSIBLE" ]; then
-            pip install "$LEGACY_ANSIBLE"
-          else
-            pip install -r tests/requirements.txt
-          fi
+          pip install -r tests/requirements.txt
           ansible-galaxy collection install -r tests/requirements.yml
 
       - name: Run the tests

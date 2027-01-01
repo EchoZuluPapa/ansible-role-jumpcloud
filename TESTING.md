@@ -2,8 +2,9 @@ Ansible Role - JumpCloud: Testing
 ===================================
 The role is tested in podman containers with systemd, on every distribution and version on JumpCloud's supported Linux
 list that has a container image: Amazon Linux 2023, Debian 12 and 13, Fedora 43 and 44, Oracle Linux 9, RHEL 9 and 10
-(UBI), Rocky Linux 8 and 9, Ubuntu 18.04, 20.04, 22.04, 24.04 and 26.04. Linux Mint and Pop!_OS have no images and
-are untested. CI runs the same tests on every push and pull request.
+(UBI), Rocky Linux 8 and 9, Ubuntu 22.04, 24.04 and 26.04. Linux Mint and Pop!_OS have no images, and Ubuntu 18.04 and
+20.04 have a Python too old for current ansible-core; they are untested. CI runs the same tests on every push and pull
+request.
 
 What is tested
 --------------
@@ -26,21 +27,13 @@ Requirements
 - `pip install -r tests/requirements.txt` (ansible-core)
 - `ansible-galaxy collection install -r tests/requirements.yml` (containers.podman)
 
-Target Python versions: current ansible-core needs Python 3.9+ on targets.
-
-- Rocky Linux 8's platform Python is 3.6; the test installs `python3.11` there, as a real EL 8 host needs too.
-- Ubuntu 18.04 (Python 3.6) and 20.04 (Python 3.8; its `python3-apt` exists only for 3.8) can't be managed by current
-  ansible-core at all. Test them with ansible-core 2.16 (18.04) or 2.18 (20.04), as CI does:
-
-  ```sh
-  python3.12 -m venv /tmp/ansible216 && /tmp/ansible216/bin/pip install 'ansible-core<2.17'
-  PATH=/tmp/ansible216/bin:$PATH tests/run.sh ubuntu1804
-  ```
+Rocky Linux 8's platform Python is 3.6, which current ansible-core can't use on targets; the test installs
+`python3.11` there, as a real EL 8 host managed with current Ansible needs too.
 
 Running the tests
 -----------------
 ```sh
-tests/run.sh                          # all platforms (18.04/20.04 need an older ansible-core, see above)
+tests/run.sh                          # all platforms
 tests/run.sh rockylinux9 ubuntu2204   # only these
 KEEP=1 tests/run.sh rockylinux9       # leave the container running to inspect it
 

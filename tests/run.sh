@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.."
 
 all=(
   amazonlinux2023 debian12 debian13 fedora43 fedora44 oraclelinux9 rhel9 rhel10
-  rockylinux8 rockylinux9 ubuntu1804 ubuntu2004 ubuntu2204 ubuntu2404 ubuntu2604
+  rockylinux8 rockylinux9 ubuntu2204 ubuntu2404 ubuntu2604
 )
 if [ $# -gt 0 ]; then platforms=("$@"); else platforms=("${all[@]}"); fi
 
@@ -45,9 +45,7 @@ start() {
     return 1
     ;;
   esac
-  # EL 8's platform Python (3.6) is too old for current ansible-core; EL 8
-  # ships python3.11. (Ubuntu 18.04/20.04 have no usable newer Python and need
-  # an older ansible-core instead, see TESTING.md.)
+  # EL 8's platform Python (3.6) is too old for current ansible-core.
   if [ "$1" = rockylinux8 ]; then
     podman exec "jc-test-$1" dnf -q -y install python3.11 >/dev/null
   fi

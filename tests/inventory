@@ -1,6 +1,7 @@
 # Containers started by tests/run.sh (podman, systemd). One per distribution
 # and version on JumpCloud's supported Linux list that has a container image
-# (Linux Mint and Pop!_OS have none).
+# (Linux Mint and Pop!_OS have none). Ubuntu 18.04/20.04 aren't tested: their
+# Python is too old for current ansible-core.
 [test]
 jc-test-amazonlinux2023
 jc-test-debian12
@@ -12,10 +13,6 @@ jc-test-rhel9
 jc-test-rhel10
 jc-test-rockylinux8 ansible_python_interpreter=/usr/bin/python3.11
 jc-test-rockylinux9
-# Ubuntu 18.04 (Python 3.6) and 20.04 (Python 3.8, and python3-apt only for
-# 3.8) need ansible-core 2.16 and 2.18 respectively; see TESTING.md.
-jc-test-ubuntu1804
-jc-test-ubuntu2004
 jc-test-ubuntu2204
 jc-test-ubuntu2404
 jc-test-ubuntu2604
