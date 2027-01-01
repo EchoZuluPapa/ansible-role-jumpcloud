@@ -1,3 +1,4 @@
 ---
 collections:
-  - name: containers.podman # connection plugin for the test containers
+  # connection plugin for the test containers
+  - name: containers.podman
