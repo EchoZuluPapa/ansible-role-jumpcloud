@@ -2,5 +2,19 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>EchoZuluPapa/renovate-config#v1.2.0"
+  ],
+  "description": [
+    "ignorePaths: Renovate's default list (:ignoreModulesAndTests) without **/tests/**, so tests/requirements.txt (ansible-core) and tests/requirements.yml are updated too"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**"
   ]
 }
