@@ -1,6 +1,6 @@
 Ansible Role - JumpCloud
 ==========================
-Installs and connects the JumpCloud Agent on Ubuntu and EL (CentOS, Rocky Linux) systems.
+Installs and connects the JumpCloud Agent on the Linux distributions JumpCloud supports.
 
 Maintained by [EchoZuluPapa](https://github.com/EchoZuluPapa). Originally created by Route 1337 LLC
 ([route1337/ansible-role-jumpcloud](https://github.com/route1337/ansible-role-jumpcloud), now archived); the full
@@ -12,7 +12,27 @@ What this role does
 2. Configure the agent with your JumpCloud organization's "Connect Key"
 3. Make sure the JumpCloud Agent is enabled and started
 
-Supported: Ubuntu 18.04/20.04/22.04, EL 7/8/9 (CentOS, Rocky Linux).
+Supported
+---------
+The distributions on JumpCloud's
+[supported Linux list](https://jumpcloud.com/support/agent-compatibility-system-requirements-and-impacts), each tested
+in CI:
+
+| Distribution | Versions |
+|---|---|
+| Amazon Linux | 2023 |
+| Debian | 12, 13 |
+| Fedora | 43, 44 |
+| Oracle Linux | 9 |
+| Red Hat Enterprise Linux | 9, 10 |
+| Rocky Linux | 8, 9 |
+| Ubuntu | 18.04, 20.04, 22.04, 24.04, 26.04 |
+
+Linux Mint 21/22 and Pop!_OS 22.04 are supported too but untested (no container images). CentOS still runs the role
+for existing users, although JumpCloud no longer supports it. On any other distribution the role does nothing.
+
+Ubuntu 18.04 and 20.04 need an older ansible-core: 2.16 or older for 18.04 (Python 3.6), 2.18 or older for 20.04
+(Python 3.8). EL 8 needs a newer Python for current ansible-core, e.g. `python3.11`.
 
 Variables
 ---------
@@ -50,7 +70,7 @@ no label.
 
 Testing
 -------
-CI runs `ansible-lint` (production profile) and the podman tests (Rocky Linux 9 and 8, Ubuntu 22.04) on every push and
+CI runs `ansible-lint` (production profile) and the podman tests (every platform in the table above) on every push and
 pull request. See [TESTING.md](TESTING.md) to run them locally, including an optional live install with a real connect
 key.
 

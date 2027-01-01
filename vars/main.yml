@@ -1,0 +1,16 @@
+---
+# Distributions (ansible_distribution) the role installs the agent on. Based on
+# JumpCloud's supported Linux list ("Agent Compatibility, System Requirements,
+# and Impacts"); CentOS is kept for existing users although JumpCloud no longer
+# supports CentOS 7/8. Other distributions are skipped.
+jumpcloud_supported_distributions:
+  - Amazon
+  - CentOS
+  - Debian
+  - Fedora
+  - Linux Mint
+  - OracleLinux
+  - Pop!_OS
+  - RedHat
+  - Rocky
+  - Ubuntu

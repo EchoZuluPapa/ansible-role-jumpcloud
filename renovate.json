@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>EchoZuluPapa/renovate-config#v1.2.0"
+  ],
+  "packageRules": [
+    {
+      "description": "Python 3.12 runs the legacy ansible-core (2.16/2.18) test jobs, which don't support newer Python",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["python"],
+      "matchCurrentVersion": "3.12",
+      "enabled": false
+    }
   ]
 }
